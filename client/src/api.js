@@ -1,15 +1,29 @@
-const PRODUCTION_API = "https://jcu.onrender.com";
+const RENDER_API = "https://jcu.onrender.com";
 
-const API_BASE = (
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? PRODUCTION_API : "")
-).replace(/\/$/, "");
+function resolveApiBase() {
+  const envUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
-export const API_URL = API_BASE || window.location.origin;
+  // Ignore if env points at the frontend (common misconfiguration on Vercel)
+  if (envUrl && !envUrl.includes("vercel.app")) {
+    return envUrl;
+  }
+
+  // Local dev → use Vite proxy (empty base = relative /api URLs)
+  if (import.meta.env.DEV) {
+    return "";
+  }
+
+  // Production (Vercel, etc.) → always hit Render backend
+  return RENDER_API;
+}
+
+export const API_BASE = resolveApiBase();
+export const API_URL = API_BASE || RENDER_API;
 
 export function apiUrl(path) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return `${API_BASE}${normalizedPath}`;
+  const base = API_BASE || RENDER_API;
+  return `${base}${normalizedPath}`;
 }
 
 export async function checkApiHealth() {
