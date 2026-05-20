@@ -1,18 +1,84 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { BriefcaseIcon, GraduationIcon } from "../components/Icons";
 import "./Home.css";
 
+const ACRONYM = [
+  { letter: "J", word: "Jobs", color: "jcu-j" },
+  { letter: "C", word: "Calls", color: "jcu-c" },
+  { letter: "U", word: "You", color: "jcu-u" },
+];
+
 export default function Home() {
+  const [activeIndex, setActiveIndex] = useState(null);
+  const [revealed, setRevealed] = useState([]);
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    const timers = ACRONYM.map((_, i) =>
+      setTimeout(() => {
+        setRevealed((prev) => [...prev, i]);
+      }, 400 + i * 350)
+    );
+    const expandTimer = setTimeout(() => setExpanded(true), 1600);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearTimeout(expandTimer);
+    };
+  }, []);
+
+  const handleLetterEnter = (index) => setActiveIndex(index);
+  const handleLetterLeave = () => setActiveIndex(null);
+
+  const handleLetterClick = (index) => {
+    setActiveIndex((prev) => (prev === index ? null : index));
+  };
+
   return (
     <div className="container container-wide home">
       <div className="home-hero">
-        <span className="home-tag">JCU Recruitment Portal</span>
-        <h1>
-          Welcome to <em>JCU</em>
-        </h1>
+        <span className="home-tag">Recruitment Portal</span>
+
+        <div className="jcu-acronym" aria-label="JCU stands for Jobs Calls You">
+          <p className="jcu-acronym-hint">
+            {expanded ? "Hover or tap each letter" : "Discover what JCU means…"}
+          </p>
+
+          <div className={`jcu-letters ${expanded ? "jcu-letters-ready" : ""}`}>
+            {ACRONYM.map(({ letter, word, color }, index) => {
+              const isActive = activeIndex === index;
+              const isRevealed = revealed.includes(index);
+
+              return (
+                <button
+                  key={letter}
+                  type="button"
+                  className={`jcu-letter-block ${color} ${isRevealed ? "revealed" : ""} ${isActive ? "active" : ""}`}
+                  onMouseEnter={() => handleLetterEnter(index)}
+                  onMouseLeave={handleLetterLeave}
+                  onFocus={() => handleLetterEnter(index)}
+                  onBlur={handleLetterLeave}
+                  onClick={() => handleLetterClick(index)}
+                  aria-label={`${letter} for ${word}`}
+                  aria-expanded={isActive}
+                >
+                  <span className="jcu-letter">{letter}</span>
+                  <span className="jcu-word">{word}</span>
+                  <span className="jcu-dot" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+
+          <p className={`jcu-full-form ${expanded ? "visible" : ""}`}>
+            <span className="jcu-full-label">Jobs Calls You</span>
+          </p>
+        </div>
+
+        <h1 className="home-title">Welcome to JCU</h1>
         <p className="home-subtitle">
-          A streamlined applicant tracking system. Choose your portal below to search
-          candidates or submit your application.
+          Where opportunities find you. Choose your portal below to search candidates
+          or submit your application.
         </p>
       </div>
 

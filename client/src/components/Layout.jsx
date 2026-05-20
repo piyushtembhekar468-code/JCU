@@ -10,7 +10,7 @@ export default function Layout() {
             <div className="logo-icon">J</div>
             <div className="logo-text">
               <span className="logo-mark">JCU</span>
-              <span className="logo-sub">Applicant Tracking</span>
+              <span className="logo-sub">Jobs Calls You</span>
             </div>
           </Link>
         </div>
