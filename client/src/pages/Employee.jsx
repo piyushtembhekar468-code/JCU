@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeftIcon, SearchIcon, ExternalLinkIcon, UserIcon, FileIcon } from "../components/Icons";
+import { apiUrl } from "../api";
 import "./Employee.css";
 
 function formatDate(dateStr) {
@@ -42,7 +43,7 @@ export default function Employee() {
     setCandidate(null);
 
     try {
-      const res = await fetch(`/api/candidates/search/${encodeURIComponent(mobileNumber.trim())}`);
+      const res = await fetch(apiUrl(`/api/candidates/search/${encodeURIComponent(mobileNumber.trim())}`));
       const data = await res.json();
 
       if (!res.ok) {

@@ -20,6 +20,40 @@
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-height);
+  gap: 1rem;
+}
+
+.api-status {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.375rem 0.625rem;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.api-status.checking {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.api-status.online {
+  background: rgba(5, 150, 105, 0.25);
+  color: #a7f3d0;
+}
+
+.api-status.offline {
+  background: rgba(220, 38, 38, 0.25);
+  color: #fecaca;
+}
+
+@media (max-width: 480px) {
+  .api-status {
+    font-size: 0.625rem;
+    padding: 0.3rem 0.5rem;
+  }
 }
 
 .logo {

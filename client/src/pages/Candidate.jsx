@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeftIcon, UploadIcon, FileIcon } from "../components/Icons";
+import { apiUrl } from "../api";
 import "./Candidate.css";
 
 export default function Candidate() {
@@ -46,7 +47,7 @@ export default function Candidate() {
       formData.append("dob", form.dob);
       formData.append("resume", resume);
 
-      const res = await fetch("/api/candidates", {
+      const res = await fetch(apiUrl("/api/candidates"), {
         method: "POST",
         body: formData,
       });
