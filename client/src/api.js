@@ -1,4 +1,9 @@
-const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const PRODUCTION_API = "https://jcu.onrender.com";
+
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? PRODUCTION_API : "")
+).replace(/\/$/, "");
 
 export const API_URL = API_BASE || window.location.origin;
 

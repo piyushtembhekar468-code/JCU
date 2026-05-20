@@ -33,6 +33,12 @@ export default function Candidate() {
       return;
     }
 
+    const normalizedMobile = form.mobileNumber.replace(/[\s-]/g, "");
+    if (!/^\+?\d{10,15}$/.test(normalizedMobile)) {
+      setError("Please enter a valid mobile number (10–15 digits)");
+      return;
+    }
+
     if (!resume) {
       setError("Please upload your resume");
       return;
@@ -43,7 +49,7 @@ export default function Candidate() {
     try {
       const formData = new FormData();
       formData.append("name", form.name);
-      formData.append("mobileNumber", form.mobileNumber.trim());
+      formData.append("mobileNumber", normalizedMobile);
       formData.append("dob", form.dob);
       formData.append("resume", resume);
 
@@ -52,7 +58,16 @@ export default function Candidate() {
         body: formData,
       });
 
-      const data = await res.json();
+      let data;
+      try {
+        data = await res.json();
+      } catch {
+        throw new Error(
+          res.status === 404
+            ? "Could not reach the server. Please try again later."
+            : "Submission failed. Please try again."
+        );
+      }
 
       if (!res.ok) {
         throw new Error(data.message || "Submission failed");
@@ -119,8 +134,7 @@ export default function Candidate() {
                 value={form.mobileNumber}
                 onChange={handleChange}
                 placeholder="e.g. 9876543210"
-                inputMode="numeric"
-                pattern="[0-9+\s-]{10,15}"
+                inputMode="tel"
                 required
                 autoComplete="tel"
               />
